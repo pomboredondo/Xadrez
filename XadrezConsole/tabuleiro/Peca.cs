@@ -19,12 +19,27 @@ namespace tabuleiro
             Posicao = null;
             QteMovimentos = 0;
         }
-
         public void IncrementarQteMovimentos()
         {
             QteMovimentos++;
         }
+        public bool ExisteMovimentosPossiveis()
+        {
+            foreach(bool b in MovimentosPossiveis())
+            {
+                if (b)
+                {
+                    return true; 
+                }
+            }
+            return false;
+        }
 
+        public bool PodeMoverPara(Posicao pos)
+        {
+            return MovimentosPossiveis()[pos.Linha, pos.Coluna];
+        }
+        
         public abstract bool[,] MovimentosPossiveis();
     }
 }
