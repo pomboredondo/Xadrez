@@ -16,14 +16,20 @@ namespace XadrezConsole
                 {
                     Console.Clear();
                     Tela.ImprimirTabuleiro(partida.Tabuleiro);
+
                     Console.WriteLine();
-
                     Console.Write("Origem: ");
-                    PosicaoXadrez origem = Tela.LerPosicaoXadrez();
+                    Posicao origem = Tela.LerPosicaoXadrez().ToPosicao();
 
+                    bool[,] posicoesPossiveis = partida.Tabuleiro.Peca(origem).MovimentosPossiveis();
+
+                    Console.Clear();
+                    Tela.ImprimirTabuleiro(partida.Tabuleiro, posicoesPossiveis);
+
+                    Console.WriteLine();
                     Console.Write("Destino: ");
-                    PosicaoXadrez destino = Tela.LerPosicaoXadrez();
-                    partida.ExecutarMovimento(origem.ToPosicao(), destino.ToPosicao());
+                    Posicao destino = Tela.LerPosicaoXadrez().ToPosicao();
+                    partida.ExecutarMovimento(origem, destino);
                 }
                 
             }
