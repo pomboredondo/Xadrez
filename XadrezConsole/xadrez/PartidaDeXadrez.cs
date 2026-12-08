@@ -136,11 +136,25 @@ namespace xadrez
         public void RealizaJogada(Posicao origem, Posicao destino)
         {
             Peca pecaCapturada = ExecutarMovimento(origem, destino);
+            Peca p = Tabuleiro.Peca(destino);
 
             if (EstaEmXeque(JogadorAtual))
             {
                 DesfazerMovimento(origem, destino, pecaCapturada);
                 throw new TabuleiroException("Você não pode se colocar em xeque!");
+            }
+
+            // #jogadaEspecial - Promoção
+            if (p is Peao)
+            {
+                if (p.Cor == Cor.Branca && p.Posicao.Linha == 0 || p.Cor == Cor.Preta && p.Posicao.Linha == 7)
+                {
+                    p = Tabuleiro.RetirarPeca(destino);
+                    Pecas.Remove(p);
+                    Peca dama = new Dama(p.Cor, Tabuleiro);
+                    Tabuleiro.ColocarPeca(dama, destino);
+                    Pecas.Add(dama);
+                }
             }
 
             if (EstaEmXeque(Adversaria(JogadorAtual)))
@@ -163,7 +177,6 @@ namespace xadrez
             }
 
             // #jogadaEspecial - EnPassant
-            Peca p = Tabuleiro.Peca(destino);
             if (p is Peao && (destino.Linha == origem.Linha - 2 || destino.Linha == origem.Linha + 2))
             {
                 VulneravelEnPassant = p;
